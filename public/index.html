@@ -1,43 +1,434 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <link rel="icon" href="%PUBLIC_URL%/favicon.ico" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#000000" />
-    <meta
-      name="description"
-      content="Web site created using create-react-app"
-    />
-    <link rel="apple-touch-icon" href="%PUBLIC_URL%/logo192.png" />
-    <!--
-      manifest.json provides metadata used when your web app is installed on a
-      user's mobile device or desktop. See https://developers.google.com/web/fundamentals/web-app-manifest/
-    -->
-    <link rel="manifest" href="%PUBLIC_URL%/manifest.json" />
-    <!--
-      Notice the use of %PUBLIC_URL% in the tags above.
-      It will be replaced with the URL of the `public` folder during the build.
-      Only files inside the `public` folder can be referenced from the HTML.
+<head>
+  
+  <meta charset="utf-8">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
 
-      Unlike "/favicon.ico" or "favicon.ico", "%PUBLIC_URL%/favicon.ico" will
-      work correctly both with client-side routing and a non-root public URL.
-      Learn how to configure a non-root public URL by running `npm run build`.
-    -->
-    <title>React App</title>
-  </head>
-  <body>
-    <noscript>You need to enable JavaScript to run this app.</noscript>
-    <div id="root"></div>
-    <!--
-      This HTML file is a template.
-      If you open it directly in the browser, you will see an empty page.
+  <title>Destination DSO</title>
+<meta name="description" content="Destination DSO - Exclusive experiences for DSO executives, founders, and dental industry leaders.">
+<meta name="author" content="Destination DSO">
+<meta name="keywords" content="Destination DSO, dental industry events, DSO executives, dental conferences">
+ 
+  <meta name="robots" content="INDEX,FOLLOW">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <link rel="icon" type="image/png" href="%PUBLIC_URL%/assets/img/favicons/favicon.png">
+  <meta name="msapplication-TileColor" content="#ffffff">
+  <meta name="theme-color" content="#ffffff">
 
-      You can add webfonts, meta tags, or analytics to this file.
-      The build step will place the bundled scripts into the <body> tag.
+  <link rel="preconnect" href="https://fonts.googleapis.com/">
+  <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-      To begin the development, run `npm start` or `yarn start`.
-      To create a production bundle, use `npm run build` or `yarn build`.
-    -->
-  </body>
+  <!-- Bootstrap -->
+  <link rel="stylesheet" href="%PUBLIC_URL%/assets/css/bootstrap.min.css">
+  <!-- Fontawesome Icon -->
+  <link rel="stylesheet" href="%PUBLIC_URL%/assets/css/fontawesome.min.css">
+  <!-- Magnific Popup -->
+  <link rel="stylesheet" href="%PUBLIC_URL%/assets/css/magnific-popup.min.css">
+  <!-- Slick Slider -->
+  <link rel="stylesheet" href="%PUBLIC_URL%/assets/css/slick.min.css">
+  <!-- Theme Custom CSS -->
+  <link rel="stylesheet" href="%PUBLIC_URL%/assets/css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/magnific-popup.js/1.1.0/magnific-popup.min.css">
+  <link rel="shortcut icon" href="%PUBLIC_URL%/slider/img/favicon.svg">
+    <link rel="stylesheet" href="%PUBLIC_URL%/slider/css/bootstrap.min.css">
+    <link rel="stylesheet" href="%PUBLIC_URL%/slider/css/all.min.css">
+    <link rel="stylesheet" href="%PUBLIC_URL%/slider/css/animate.css">
+    <link rel="stylesheet" href="%PUBLIC_URL%/slider/css/magnific-popup.css">
+    <link rel="stylesheet" href="%PUBLIC_URL%/slider/css/meanmenu.css">
+    <link rel="stylesheet" href="%PUBLIC_URL%/slider/css/swiper-bundle.min.css">
+    <link rel="stylesheet" href="%PUBLIC_URL%/slider/css/nice-select.css">
+    <link rel="stylesheet" href="%PUBLIC_URL%/slider/css/color.css">
+    <link rel="stylesheet" href="%PUBLIC_URL%/slider/css/flacticon.css">
+    <link rel="stylesheet" href="%PUBLIC_URL%/slider/css/main.css">
+    <style>
+        /* ── Custom Lightbox ── */
+        #dest-lightbox {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.92);
+            z-index: 99999;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+        }
+        #dest-lightbox.active { display: flex; }
+
+        #lb-img-wrap {
+            max-width: 88vw;
+            max-height: 72vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        #lb-main-img {
+            max-width: 88vw;
+            max-height: 72vh;
+            border-radius: 6px;
+            object-fit: contain;
+            animation: lbFade 0.25s ease;
+        }
+        @keyframes lbFade {
+            from { opacity: 0; transform: scale(0.97); }
+            to   { opacity: 1; transform: scale(1); }
+        }
+
+        .lb-arrow-btn {
+            position: fixed;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255, 255, 255, 0.12);
+            border: none;
+            color: #fff;
+            font-size: 20px;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.2s;
+            backdrop-filter: blur(6px);
+            z-index: 100001;
+        }
+        .lb-arrow-btn:hover { background: rgba(255, 255, 255, 0.28); }
+        #lb-btn-prev { left: 16px; }
+        #lb-btn-next { right: 16px; }
+
+        #lb-btn-close {
+            position: fixed;
+            top: 14px;
+            right: 18px;
+            background: rgba(255, 255, 255, 0.12);
+            border: none;
+            color: #fff;
+            font-size: 18px;
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.2s;
+            z-index: 100001;
+        }
+        #lb-btn-close:hover { background: rgba(255, 255, 255, 0.28); }
+
+        #lb-caption {
+            margin-top: 12px;
+            font-family: sans-serif;
+            font-size: 16px;
+            font-weight: 600;
+            color: rgba(255, 255, 255, 0.92);
+        }
+        #lb-counter {
+            margin-top: 4px;
+            font-family: sans-serif;
+            font-size: 12px;
+            color: rgba(255, 255, 255, 0.42);
+            letter-spacing: 1px;
+        }
+        #lb-thumbs {
+            display: flex;
+            gap: 8px;
+            margin-top: 14px;
+            overflow-x: auto;
+            max-width: 88vw;
+            padding-bottom: 4px;
+        }
+        .lb-thumb-img {
+            width: 64px;
+            height: 46px;
+            object-fit: cover;
+            border-radius: 4px;
+            opacity: 0.45;
+            cursor: pointer;
+            border: 2px solid transparent;
+            transition: opacity 0.2s, border-color 0.2s;
+            flex-shrink: 0;
+        }
+        .lb-thumb-img.active {
+            opacity: 1;
+            border-color: #fff;
+        }
+
+        /* keep the card cursor pointer */
+        .new-top-desti-thumb { cursor: pointer; }
+    </style>
+  <style>
+    /* ============================================================
+       SELF-CONTAINED NAVBAR — Charitics ul-header-2 style
+       No external dependencies required
+    ============================================================ */
+
+    /* Hide the original site header */
+    .vs-header { display: none !important; }
+
+    /* ── Root variables ── */
+    :root {
+      --nav-bg: #ffffff;
+      --nav-shadow: 0 2px 20px rgba(0,0,0,0.08);
+      --nav-height: 75px;
+      --nav-link-color: #1a1a2e;
+      --nav-link-hover: #e84545;
+      --nav-btn-bg: #e84545;
+      --nav-btn-hover: #c0392b;
+      --nav-font: 'Jost', sans-serif;
+    }
+
+    /* ── Header wrapper ── */
+    .ul-header {
+      position: sticky;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 9999;
+      background: var(--nav-bg);
+      box-shadow: var(--nav-shadow);
+      transition: box-shadow 0.3s ease;
+    }
+
+    .ul-header.scrolled {
+      box-shadow: 0 4px 30px rgba(0,0,0,0.15);
+    }
+
+    .ul-header-bottom {
+      width: 100%;
+    }
+
+    /* ── Inner container ── */
+    .ul-header-container {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 0 30px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: var(--nav-height);
+      gap: 24px;
+    }
+
+    /* ── Logo ── */
+    .ul-header .logo-container {
+      flex-shrink: 0;
+    }
+
+    .ul-header .logo-container img {
+      max-height: 48px;
+      width: auto;
+      display: block;
+    }
+
+    /* ── Nav links ── */
+    .ul-header-nav-wrapper {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+    }
+
+    .ul-header-nav {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .ul-header-nav a {
+      font-family: var(--nav-font);
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--nav-link-color);
+      text-decoration: none;
+      padding: 8px 16px;
+      border-radius: 6px;
+      position: relative;
+      transition: color 0.25s ease, background 0.25s ease;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+    }
+
+    .ul-header-nav a::after {
+      content: '';
+      position: absolute;
+      bottom: 4px;
+      left: 16px;
+      right: 16px;
+      height: 2px;
+      background: var(--nav-link-hover);
+      border-radius: 2px;
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.3s ease;
+    }
+
+    .ul-header-nav a:hover {
+      color: var(--nav-link-hover);
+    }
+
+    .ul-header-nav a:hover::after {
+      transform: scaleX(1);
+    }
+
+    /* ── Actions (CTA button + hamburger) ── */
+    .ul-header-actions {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-shrink: 0;
+    }
+
+    /* ── CTA Button ── */
+    .ul-header-actions .ul-nav-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--nav-font);
+      font-size: 14px;
+      font-weight: 700;
+      color: #ffffff;
+      background: var(--nav-btn-bg);
+      padding: 11px 26px;
+      border-radius: 50px;
+      text-decoration: none;
+      letter-spacing: 0.03em;
+      transition: background 0.25s ease, transform 0.2s ease, box-shadow 0.25s ease;
+      box-shadow: 0 4px 15px rgba(232,69,69,0.35);
+      white-space: nowrap;
+    }
+
+    .ul-header-actions .ul-nav-btn:hover {
+      background: var(--nav-btn-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(232,69,69,0.45);
+      color: #ffffff;
+    }
+
+    /* ── Hamburger button (mobile) ── */
+    .ul-hamburger {
+      display: none;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 6px;
+      flex-direction: column;
+      gap: 5px;
+      border-radius: 6px;
+      transition: background 0.2s;
+    }
+
+    .ul-hamburger:hover { background: #f5f5f5; }
+
+    .ul-hamburger span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: var(--nav-link-color);
+      border-radius: 2px;
+      transition: transform 0.3s ease, opacity 0.3s ease;
+    }
+
+    .ul-hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .ul-hamburger.open span:nth-child(2) { opacity: 0; }
+    .ul-hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    /* ── Mobile dropdown menu ── */
+    .ul-mobile-nav {
+      display: none;
+      flex-direction: column;
+      background: #ffffff;
+      border-top: 1px solid #f0f0f0;
+      padding: 12px 20px 20px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+    }
+
+    .ul-mobile-nav.open {
+      display: flex;
+    }
+
+    .ul-mobile-nav a {
+      font-family: var(--nav-font);
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--nav-link-color);
+      text-decoration: none;
+      padding: 12px 8px;
+      border-bottom: 1px solid #f5f5f5;
+      transition: color 0.2s;
+    }
+
+    .ul-mobile-nav a:last-of-type { border-bottom: none; }
+    .ul-mobile-nav a:hover { color: var(--nav-link-hover); }
+
+    .ul-mobile-nav .ul-nav-btn-mobile {
+      display: inline-flex;
+      justify-content: center;
+      margin-top: 14px;
+      font-family: var(--nav-font);
+      font-size: 14px;
+      font-weight: 700;
+      color: #ffffff;
+      background: var(--nav-btn-bg);
+      padding: 12px 24px;
+      border-radius: 50px;
+      text-decoration: none;
+      transition: background 0.25s;
+    }
+
+    .ul-mobile-nav .ul-nav-btn-mobile:hover { background: var(--nav-btn-hover); }
+
+    /* ── Responsive breakpoints ── */
+    @media (max-width: 991px) {
+      .ul-header-nav-wrapper { display: none; }
+      .ul-header-actions .ul-nav-btn { display: none; }
+      .ul-hamburger { display: flex; }
+    }
+
+    @media (max-width: 576px) {
+      .ul-header-container { padding: 0 16px; }
+    }
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+
+  <!-- Scroll To Top -->
+  <a href="#" class="scrollToTop scroll-btn"><i class="far fa-arrow-up"></i></a>
+
+  <!-- JS (keep these — they power the theme's CSS animations) -->
+  <script src="%PUBLIC_URL%/assets/js/vendor/jquery-3.6.0.min.js"></script>
+  <script src="%PUBLIC_URL%/assets/js/slick.min.js"></script>
+  <script src="%PUBLIC_URL%/assets/js/bootstrap.min.js"></script>
+  <script src="%PUBLIC_URL%/assets/js/jquery.magnific-popup.min.js"></script>
+  <script src="%PUBLIC_URL%/assets/js/wow.min.js"></script>
+  <script src="%PUBLIC_URL%/assets/js/main.js"></script>
+  <script src="%PUBLIC_URL%/assets/js/vendor/jquery-3.6.0.min.js"></script>
+<script src="%PUBLIC_URL%/assets/js/slick.min.js"></script>
+<script src="%PUBLIC_URL%/assets/js/bootstrap.min.js"></script>
+<script src="%PUBLIC_URL%/assets/js/jquery.magnific-popup.min.js"></script>
+<script src="%PUBLIC_URL%/assets/js/jquery-ui.min.js"></script>
+<script src="%PUBLIC_URL%/assets/js/circle-progress.min.js"></script>
+<script src="%PUBLIC_URL%/assets/js/imagesLoaded.js"></script>
+<script src="%PUBLIC_URL%/assets/js/isotope.js"></script>
+<script src="%PUBLIC_URL%/assets/js/wow.min.js"></script>
+<script src="%PUBLIC_URL%/assets/js/main.js"></script>
+<script src="%PUBLIC_URL%/assets/js/nav.js"></script>
+  <!-- All JS Plugins -->
+    <script src="%PUBLIC_URL%/slider/js/jquery-3.7.1.min.js"></script>
+    <script src="%PUBLIC_URL%/slider/js/viewport.jquery.js"></script>
+    <script src="%PUBLIC_URL%/slider/js/bootstrap.bundle.min.js"></script>
+    <script src="%PUBLIC_URL%/slider/js/jquery.nice-select.min.js"></script>
+    <script src="%PUBLIC_URL%/slider/js/jquery.waypoints.js"></script>
+    <script src="%PUBLIC_URL%/slider/js/jquery.counterup.min.js"></script>
+    <script src="%PUBLIC_URL%/slider/js/swiper-bundle.min.js"></script>
+    <script src="%PUBLIC_URL%/slider/js/jquery.meanmenu.min.js"></script>
+    <script src="%PUBLIC_URL%/slider/js/jquery.magnific-popup.min.js"></script>
+    <script src="%PUBLIC_URL%/slider/js/wow.min.js"></script>
+    <script src="%PUBLIC_URL%/slider/js/main.js"></script>
+</body>
 </html>
